@@ -133,12 +133,24 @@
         }
 
         function logout() {
-            if (confirm('Apakah Anda yakin ingin logout?')) {
-                alert('Logout berhasil! (Ini hanya demo)');
-                // Di sini Anda bisa menambahkan logika logout yang sebenarnya
-                // window.location.href = '/login';
-            }
-        }
+    if (confirm('Apakah Anda yakin ingin logout?')) {
+        // Buat form secara dinamis untuk logout POST request
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{{ route("logout") }}';
+        
+        // Tambahkan CSRF token
+        const csrfToken = document.createElement('input');
+        csrfToken.type = 'hidden';
+        csrfToken.name = '_token';
+        csrfToken.value = '{{ csrf_token() }}';
+        form.appendChild(csrfToken);
+        
+        // Tambahkan form ke body dan submit
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
 
         // Close dropdown when clicking outside
         document.addEventListener('click', function(event) {

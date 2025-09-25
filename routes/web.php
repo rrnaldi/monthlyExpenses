@@ -1,10 +1,16 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
-    return view('welcome');
+    if (Auth::check()) {
+        // Jika sudah login, ke dashboard
+        return redirect('/pengeluaran');
+    }
+    // Jika belum login, ke login
+    return redirect()->route('login');
 });
 
 Route::get('/pengeluaran', function () {

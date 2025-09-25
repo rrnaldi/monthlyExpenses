@@ -1,52 +1,114 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+@extends('layouts.guest')
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
+@section('title', 'Register')
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+@section('content')
+<div class="flex h-screen bg-indigo-700">
+    <div class="w-full max-w-xs m-auto bg-indigo-100 rounded p-5">   
+        <header>
+        <img class="w-32 h-auto mx-auto mb-5" src="{{ asset('images/logo1.svg') }}" alt="Logo" />
+     </header>
+        
+        <!-- Menampilkan error jika ada -->
+        @if ($errors->any())
+            <div class="mb-4 p-2 bg-red-100 border border-red-400 text-red-700 rounded">
+                <ul class="list-disc list-inside text-sm">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+        <!-- Menampilkan pesan sukses jika ada -->
+        @if (session('success'))
+            <div class="mb-4 p-2 bg-green-100 border border-green-400 text-green-700 rounded">
+                {{ session('success') }}
+            </div>
+        @endif
+        
+        <form method="POST" action="{{ route('register') }}">
+            @csrf
+            
+            <!-- Name -->
+            <div>
+                <label class="block mb-2 text-indigo-500" for="name">Name</label>
+                <input 
+                    class="w-full p-2 mb-6 text-indigo-700 border-b-2 border-indigo-500 outline-none focus:bg-gray-300 @error('name') border-red-500 @enderror" 
+                    type="text" 
+                    name="name" 
+                    id="name"
+                    value="{{ old('name') }}"
+                    required
+                    autofocus
+                    autocomplete="name"
+                >
+                @error('name')
+                    <span class="text-red-500 text-xs block -mt-5 mb-3">{{ $message }}</span>
+                @enderror
+            </div>
+            
+            <!-- Email Address -->
+            <div>
+                <label class="block mb-2 text-indigo-500" for="email">Email</label>
+                <input 
+                    class="w-full p-2 mb-6 text-indigo-700 border-b-2 border-indigo-500 outline-none focus:bg-gray-300 @error('email') border-red-500 @enderror" 
+                    type="email" 
+                    name="email" 
+                    id="email"
+                    value="{{ old('email') }}"
+                    required
+                    autocomplete="username"
+                >
+                @error('email')
+                    <span class="text-red-500 text-xs block -mt-5 mb-3">{{ $message }}</span>
+                @enderror
+            </div>
+            
+            <!-- Password -->
+            <div>
+                <label class="block mb-2 text-indigo-500" for="password">Password</label>
+                <input 
+                    class="w-full p-2 mb-6 text-indigo-700 border-b-2 border-indigo-500 outline-none focus:bg-gray-300 @error('password') border-red-500 @enderror" 
+                    type="password" 
+                    name="password"
+                    id="password"
+                    required
+                    autocomplete="new-password"
+                >
+                @error('password')
+                    <span class="text-red-500 text-xs block -mt-5 mb-3">{{ $message }}</span>
+                @enderror
+            </div>
+            
+            <!-- Confirm Password -->
+            <div>
+                <label class="block mb-2 text-indigo-500" for="password_confirmation">Confirm Password</label>
+                <input 
+                    class="w-full p-2 mb-6 text-indigo-700 border-b-2 border-indigo-500 outline-none focus:bg-gray-300" 
+                    type="password" 
+                    name="password_confirmation"
+                    id="password_confirmation"
+                    required
+                    autocomplete="new-password"
+                >
+            </div>
+            
+            <div>          
+                <button 
+                    type="submit" 
+                    class="w-full bg-indigo-700 hover:bg-pink-700 text-white font-bold py-2 px-4 mb-6 rounded transition duration-200"
+                >
+                    Register
+                </button>
+            </div>       
+        </form>  
+        
+        <footer class="text-center">
+            <a class="text-indigo-700 hover:text-pink-700 text-sm transition duration-200" href="{{ route('login') }}">
+                Already registered?
             </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+        </footer>   
+    </div>
+</div>
+@endsection
