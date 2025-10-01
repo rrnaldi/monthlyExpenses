@@ -3,9 +3,10 @@
             <div class="flex justify-between items-center h-16">
                 <!-- Logo/App Name -->
                 <div class="flex items-center">
-                    <h1 class="text-xl font-semibold text-gray-900">App</h1>
+                   <img src="{{ asset('images/icon_pengeluaran.png') }}" 
+                         alt="Logo" 
+                        class="h-10 w-10 object-contain">
                 </div>
-
                 <!-- User Menu -->
                 <div class="relative">
                     <!-- User Button -->

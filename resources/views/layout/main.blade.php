@@ -1,27 +1,69 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Aplikasi Pengeluaran' }}</title>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0ZjQ2ZTU7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdjM2FlZDtzdG9wLW9wYWNpdHk6MSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIAogIDwhLS0gQmFja2dyb3VuZCBDaXJjbGUgLS0+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTUiIGZpbGw9InVybCgjYmdHcmFkaWVudCkiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgCiAgPCEtLSBEb2xsYXIgU2lnbiAtLT4KICA8cGF0aCBkPSJNMTYgNnYyLjVNMTYgMjMuNVYyNk0xMyAxMC41aDZjMS4xIDAgMiAuOSAyIDJzLS45IDItMiAyaC00Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMmg2IiAKICAgICAgICBzdHJva2U9IiNmZmZmZmYiIAogICAgICAgIHN0cm9rZS13aWR0aD0iMiIgCiAgICAgICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAKICAgICAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIiAKICAgICAgICBmaWxsPSJub25lIi8+CiAgCiAgPCEtLSBFeHBlbnNlIEFycm93IChEb3duKSAtLT4KICA8cGF0aCBkPSJtMTAgMTggMiAyIDItMiIgCiAgICAgICAgc3Ryb2tlPSIjZmJiZjI0IiAKICAgICAgICBzdHJva2Utd2lkdGg9IjEuNSIgCiAgICAgICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAKICAgICAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIiAKICAgICAgICBmaWxsPSJub25lIi8+CiAgCiAgPCEtLSBTbWFsbCBDb2lucy9Eb3RzIC0tPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMTAiIHI9IjEuNSIgZmlsbD0iI2ZiYmYyNCIgb3BhY2l0eT0iMC44Ii8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIxNCIgcj0iMSIgZmlsbD0iI2ZiYmYyNCIgb3BhY2l0eT0iMC42Ii8+Cjwvc3ZnPg==">
-    
-    <!-- Fallback untuk browser lama -->
-    <link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM0ZjQ2ZTU7c3RvcC1vcGFjaXR5OjEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdjM2FlZDtzdG9wLW9wYWNpdHk6MSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIAogIDwhLS0gQmFja2dyb3VuZCBDaXJjbGUgLS0+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTUiIGZpbGw9InVybCgjYmdHcmFkaWVudCkiIHN0cm9rZT0iIzMxMmU4MSIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgCiAgPCEtLSBEb2xsYXIgU2lnbiAtLT4KICA8cGF0aCBkPSJNMTYgNnYyLjVNMTYgMjMuNVYyNk0xMyAxMC41aDZjMS4xIDAgMiAuOSAyIDJzLS45IDItMiAyaC00Yy0xLjEgMC0yIC45LTIgMnMuOSAyIDIgMmg2IiAKICAgICAgICBzdHJva2U9IiNmZmZmZmYiIAogICAgICAgIHN0cm9rZS13aWR0aD0iMiIgCiAgICAgICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAKICAgICAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIiAKICAgICAgICBmaWxsPSJub25lIi8+CiAgCiAgPCEtLSBFeHBlbnNlIEFycm93IChEb3duKSAtLT4KICA8cGF0aCBkPSJtMTAgMTggMiAyIDItMiIgCiAgICAgICAgc3Ryb2tlPSIjZmJiZjI0IiAKICAgICAgICBzdHJva2Utd2lkdGg9IjEuNSIgCiAgICAgICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAKICAgICAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIiAKICAgICAgICBmaWxsPSJub25lIi8+CiAgCiAgPCEtLSBTbWFsbCBDb2lucy9Eb3RzIC0tPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMTAiIHI9IjEuNSIgZmlsbD0iI2ZiYmYyNCIgb3BhY2l0eT0iMC44Ii8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIxNCIgcj0iMSIgZmlsbD0iI2ZiYmYyNCIgb3BhY2l0eT0iMC42Ii8+Cjwvc3ZnPg==" type="image/x-icon">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    @vite('resources/css/app.css') {{-- Tailwind CSS --}}
+    <title>{{ config('app.name', 'Pengeluaran') }} - @yield('title', 'Dashboard')</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Scripts -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    <!-- Additional CSS -->
+    @stack('styles')
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body class="font-sans antialiased" x-data="{ open: false }">
+    <div class="min-h-screen bg-gray-100">
+        <!-- Header -->
+        @include('layout.header')
 
-    {{-- Header --}}
-    @include('layout.header')
 
-    {{-- Konten utama --}}
-    <main class="container mx-auto px-4 py-6">
-        @yield('content')
-    </main>
+        <!-- Flash Messages -->
+        @if(session('success'))
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline">{{ session('success') }}</span>
+                    <span class="absolute top-0 bottom-0 right-0 px-4 py-3">
+                        <svg class="fill-current h-6 w-6 text-green-500" role="button" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <title>Close</title>
+                            <path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        @endif
 
+        @if(session('error'))
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline">{{ session('error') }}</span>
+                    <span class="absolute top-0 bottom-0 right-0 px-4 py-3">
+                        <svg class="fill-current h-6 w-6 text-red-500" role="button" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <title>Close</title>
+                            <path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        @endif
+
+        <!-- Page Content -->
+        <main>
+            <div class="py-12">
+                <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+                    @yield('content')
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Additional JavaScript -->
+    @stack('scripts')
 </body>
 </html>
